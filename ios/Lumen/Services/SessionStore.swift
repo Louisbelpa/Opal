@@ -2,8 +2,10 @@ import Foundation
 import Observation
 
 @Observable
+@MainActor
 final class SessionStore {
     struct Active: Equatable {
+        let id: UUID
         let startedAt: Date
         let duration: TimeInterval
         let blocklistID: UUID
@@ -17,15 +19,21 @@ final class SessionStore {
 
     private var ticker: Task<Void, Never>?
 
-    func start(duration: TimeInterval, blocklistID: UUID, strict: Bool) {
-        active = Active(startedAt: .now, duration: duration, blocklistID: blocklistID, isStrict: strict)
+    func start(
+        id: UUID = UUID(),
+        startedAt: Date = .now,
+        duration: TimeInterval,
+        blocklistID: UUID,
+        strict: Bool
+    ) {
+        active = Active(id: id, startedAt: startedAt, duration: duration, blocklistID: blocklistID, isStrict: strict)
         remaining = duration
         ticker?.cancel()
-        ticker = Task { [weak self] in
+        ticker = Task { @MainActor [weak self] in
             while !Task.isCancelled, let self, let active = self.active {
                 let r = max(0, active.endsAt.timeIntervalSinceNow)
-                await MainActor.run { self.remaining = r }
-                if r == 0 { await MainActor.run { self.complete() }; break }
+                self.remaining = r
+                if r == 0 { self.complete(); break }
                 try? await Task.sleep(for: .seconds(1))
             }
         }
@@ -37,7 +45,7 @@ final class SessionStore {
         remaining = 0
     }
 
-    private func complete() {
+    func complete() {
         ticker?.cancel()
         active = nil
         remaining = 0

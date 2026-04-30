@@ -1,9 +1,14 @@
 import SwiftUI
+#if canImport(UIKit)
+import UIKit
+#endif
 
 struct OnboardingFlow: View {
     let onFinish: () -> Void
     @State private var step: Int = 0
+    @State private var showPermissionHelp = false
     @Environment(BlockingService.self) private var blocking
+    @Environment(\.openURL) private var openURL
 
     private let steps: [Step] = [
         .init(title: "Reprends ton attention.",
@@ -18,57 +23,80 @@ struct OnboardingFlow: View {
     ]
 
     var body: some View {
-        ZStack {
-            Theme.Color.surfaceBase.ignoresSafeArea()
-            VStack(spacing: Theme.Spacing.xl) {
-                Spacer()
+        ScrollView {
+            VStack(spacing: Theme.Spacing.lg) {
                 Image(systemName: steps[step].symbol)
-                    .font(.system(size: 88, weight: .bold))
-                    .foregroundStyle(Theme.Color.dawn)
-                    .accessibilityHidden(true)
+                    .font(.system(size: 72, weight: .bold))
+                    .foregroundStyle(Theme.Color.accentPrimary)
+                    .padding(.top, Theme.Spacing.xl)
 
-                VStack(spacing: Theme.Spacing.md) {
-                    Text(steps[step].title)
-                        .font(Theme.Font.displayL)
-                        .multilineTextAlignment(.center)
-                        .foregroundStyle(Theme.Color.textPrimary)
-                    Text(steps[step].subtitle)
-                        .font(Theme.Font.bodyM)
-                        .multilineTextAlignment(.center)
-                        .foregroundStyle(Theme.Color.textSecondary)
-                        .padding(.horizontal, Theme.Spacing.xl)
-                }
+                Text(steps[step].title)
+                    .font(Theme.Font.displayL)
+                    .multilineTextAlignment(.center)
+                    .foregroundStyle(Color.primary)
+                    .padding(.horizontal, Theme.Spacing.lg)
 
-                Spacer()
+                Text(steps[step].subtitle)
+                    .font(Theme.Font.bodyM)
+                    .multilineTextAlignment(.center)
+                    .foregroundStyle(Color.secondary)
+                    .padding(.horizontal, Theme.Spacing.lg)
 
                 HStack(spacing: Theme.Spacing.sm) {
                     ForEach(steps.indices, id: \.self) { i in
                         Capsule()
-                            .fill(i == step ? Theme.Color.accentPrimary : Theme.Color.textSecondary.opacity(0.25))
+                            .fill(i == step ? Theme.Color.accentPrimary : Color.secondary.opacity(0.3))
                             .frame(width: i == step ? 24 : 8, height: 8)
-                            .animation(.spring, value: step)
                     }
                 }
 
-                PrimaryButton(title: step == steps.count - 1 ? "Activer Lumen" : "Continuer") {
+                PrimaryButton(title: step == steps.count - 1 ? "Activer le blocage d'apps" : "Continuer") {
                     Task {
                         if step == steps.count - 1 {
                             await blocking.requestAuthorizationIfNeeded()
-                            UserDefaults.standard.set(true, forKey: "hasOnboarded")
-                            onFinish()
+                            if blocking.authState == .authorized {
+                                UserDefaults.standard.set(true, forKey: "hasOnboarded")
+                                onFinish()
+                            } else {
+                                showPermissionHelp = true
+                            }
                         } else {
-                            withAnimation(.spring) { step += 1 }
+                            step += 1
                         }
                     }
                 }
                 .padding(.horizontal, Theme.Spacing.lg)
 
-                Button("Passer") { onFinish() }
-                    .font(Theme.Font.caption)
-                    .foregroundStyle(Theme.Color.textSecondary)
-                    .padding(.bottom, Theme.Spacing.lg)
+                if showPermissionHelp {
+                    VStack(spacing: Theme.Spacing.sm) {
+                        Text("Autorisation requise: sans Family Controls, Lumen ne peut pas bloquer les apps.")
+                            .font(Theme.Font.caption)
+                            .multilineTextAlignment(.center)
+                            .foregroundStyle(Color.secondary)
+                        Text("Ouvre les Réglages iOS, autorise Lumen, puis reviens ici.")
+                            .font(Theme.Font.caption)
+                            .multilineTextAlignment(.center)
+                            .foregroundStyle(Color.secondary)
+                        Button("Ouvrir Réglages iOS") {
+                            guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
+                            openURL(url)
+                        }
+                        .font(Theme.Font.bodyM.weight(.semibold))
+                    }
+                    .padding(.horizontal, Theme.Spacing.lg)
+                }
+
+                Button("Passer pour l'instant") {
+                    UserDefaults.standard.set(true, forKey: "hasOnboarded")
+                    onFinish()
+                }
+                .font(Theme.Font.caption)
+                .foregroundStyle(Color.secondary)
+                .padding(.bottom, Theme.Spacing.lg)
             }
+            .frame(maxWidth: .infinity)
         }
+        .background(Theme.Color.surfaceBase.ignoresSafeArea())
     }
 
     private struct Step {

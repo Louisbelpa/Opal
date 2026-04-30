@@ -1,6 +1,13 @@
 import Foundation
 import SwiftData
 
+enum FocusSessionStatus: String, Codable {
+    case running
+    case completed
+    case cancelled
+    case interrupted
+}
+
 @Model
 final class FocusSession {
     @Attribute(.unique) var id: UUID
@@ -11,6 +18,8 @@ final class FocusSession {
     var wasStrict: Bool
     var blocklistID: UUID
     var gemsEarned: Int
+    var status: String
+    var didRecordConsumption: Bool
 
     init(
         id: UUID = UUID(),
@@ -20,7 +29,9 @@ final class FocusSession {
         endedAt: Date? = nil,
         wasStrict: Bool = false,
         blocklistID: UUID,
-        gemsEarned: Int = 0
+        gemsEarned: Int = 0,
+        status: String = FocusSessionStatus.running.rawValue,
+        didRecordConsumption: Bool = false
     ) {
         self.id = id
         self.startedAt = startedAt
@@ -30,6 +41,8 @@ final class FocusSession {
         self.wasStrict = wasStrict
         self.blocklistID = blocklistID
         self.gemsEarned = gemsEarned
+        self.status = status
+        self.didRecordConsumption = didRecordConsumption
     }
 }
 
@@ -91,5 +104,74 @@ final class UserProfile {
         self.currentStreak = currentStreak
         self.longestStreak = longestStreak
         self.lastSessionDate = lastSessionDate
+    }
+}
+
+@Model
+final class DailyLimitRule {
+    @Attribute(.unique) var id: UUID
+    var name: String
+    var blocklistID: UUID
+    var dailyBudgetMinutes: Int
+    var isEnabled: Bool
+
+    init(
+        id: UUID = UUID(),
+        name: String,
+        blocklistID: UUID,
+        dailyBudgetMinutes: Int,
+        isEnabled: Bool = true
+    ) {
+        self.id = id
+        self.name = name
+        self.blocklistID = blocklistID
+        self.dailyBudgetMinutes = dailyBudgetMinutes
+        self.isEnabled = isEnabled
+    }
+}
+
+@Model
+final class DailyLimitUsage {
+    @Attribute(.unique) var id: UUID
+    var ruleID: UUID
+    var dateKey: String
+    var consumedMinutes: Int
+    var updatedAt: Date
+
+    init(
+        id: UUID = UUID(),
+        ruleID: UUID,
+        dateKey: String,
+        consumedMinutes: Int = 0,
+        updatedAt: Date = .now
+    ) {
+        self.id = id
+        self.ruleID = ruleID
+        self.dateKey = dateKey
+        self.consumedMinutes = consumedMinutes
+        self.updatedAt = updatedAt
+    }
+}
+
+@Model
+final class SessionEvent {
+    @Attribute(.unique) var id: UUID
+    var sessionID: UUID
+    var type: String
+    var timestamp: Date
+    var notes: String
+
+    init(
+        id: UUID = UUID(),
+        sessionID: UUID,
+        type: String,
+        timestamp: Date = .now,
+        notes: String = ""
+    ) {
+        self.id = id
+        self.sessionID = sessionID
+        self.type = type
+        self.timestamp = timestamp
+        self.notes = notes
     }
 }

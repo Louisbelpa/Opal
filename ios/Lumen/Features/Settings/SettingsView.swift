@@ -1,11 +1,26 @@
 import SwiftUI
+#if canImport(UIKit)
+import UIKit
+#endif
 
 struct SettingsView: View {
     @Environment(BlockingService.self) private var blocking
+    @Environment(\.openURL) private var openURL
 
     var body: some View {
         NavigationStack {
             List {
+                Section("Protection") {
+                    LabeledContent("Statut du blocage") {
+                        Text(authLabel).foregroundStyle(authColor)
+                    }
+                    Text("Si le statut n'est pas autorisé, les sessions ne pourront pas bloquer les apps.")
+                        .font(Theme.Font.caption)
+                        .foregroundStyle(Theme.Color.textSecondary)
+                    Button("Vérifier mes autorisations") {
+                        Task { @MainActor in await blocking.requestAuthorizationIfNeeded() }
+                    }
+                }
                 Section("Compte") {
                     LabeledContent("Plan", value: "Free")
                     NavigationLink("Passer à Lumen Pro") { PaywallView() }
@@ -14,8 +29,17 @@ struct SettingsView: View {
                     LabeledContent("Family Controls") {
                         Text(authLabel).foregroundStyle(authColor)
                     }
-                    Button("Re-demander l'autorisation") {
-                        Task { await blocking.requestAuthorizationIfNeeded() }
+                    Button("Demander l'autorisation") {
+                        Task { @MainActor in await blocking.requestAuthorizationIfNeeded() }
+                    }
+                    if blocking.authState == .denied {
+                        Text("L'autorisation est refusée. Active-la dans Réglages iOS pour utiliser le blocage.")
+                            .font(Theme.Font.caption)
+                            .foregroundStyle(Theme.Color.textSecondary)
+                        Button("Ouvrir Réglages iOS") {
+                            guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
+                            openURL(url)
+                        }
                     }
                 }
                 Section("À propos") {
@@ -24,6 +48,9 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Réglages")
+            .onAppear {
+                blocking.refreshAuthorizationStatus()
+            }
         }
     }
 
