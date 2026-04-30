@@ -1,0 +1,256 @@
+{
+  "sourceLanguage" : "fr",
+  "strings" : {
+    "%@" : {
+
+    },
+    "%@ • %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ • %2$@"
+          }
+        }
+      }
+    },
+    "%@ min" : {
+
+    },
+    "%@ min/jour" : {
+
+    },
+    "Action rapide" : {
+
+    },
+    "Aucune donnée de focus" : {
+
+    },
+    "Aucune limite pour l'instant. Crée ta première limite quotidienne." : {
+
+    },
+    "Aucune liste de blocage" : {
+
+    },
+    "Aucune liste disponible." : {
+
+    },
+    "Aujourd'hui" : {
+
+    },
+    "Autorisation requise: sans Family Controls, Lumen ne peut pas bloquer les apps." : {
+
+    },
+    "Blocklists: %@ • Limites actives: %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Blocklists: %1$@ • Limites actives: %2$@"
+          }
+        }
+      }
+    },
+    "Bonjour" : {
+
+    },
+    "Cette semaine" : {
+
+    },
+    "Choisis une duree simple pour ta session." : {
+
+    },
+    "Configurée" : {
+
+    },
+    "Conseil : planifie une plage récurrente sur ton meilleur créneau." : {
+
+    },
+    "Crée d'abord une liste de blocage pour pouvoir définir une limite quotidienne." : {
+
+    },
+    "Crée d'abord une liste de blocage, puis ajoute une plage ou une limite." : {
+
+    },
+    "Crée une première liste pour choisir les apps, sites et catégories à bloquer." : {
+
+    },
+    "Démarre maintenant une session pour bloquer les distractions." : {
+
+    },
+    "Démarre une première session pour voir tes progrès ici." : {
+
+    },
+    "Démarrer" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start"
+          }
+        }
+      }
+    },
+    "En cas de chevauchement, le blocage reste actif jusqu'à la fin de la dernière plage." : {
+
+    },
+    "Etape 1 sur 2: demarre la procedure de sortie." : {
+
+    },
+    "Etape 1 sur 3 - Duree" : {
+
+    },
+    "Etape 2 sur 2: delai de securite en cours (%@s)." : {
+
+    },
+    "Etape 2 sur 2: tu peux confirmer l'arret." : {
+
+    },
+    "Etape 2 sur 3 - Liste a bloquer" : {
+
+    },
+    "Etape 3 sur 3 - Niveau de protection" : {
+
+    },
+    "État système" : {
+
+    },
+    "Gemmes : %@ • Série : %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Gemmes : %1$@ • Série : %2$@"
+          }
+        }
+      }
+    },
+    "Historique récent" : {
+
+    },
+    "Impossible d'ajouter une limite" : {
+
+    },
+    "Jours" : {
+
+    },
+    "L'autorisation est refusée. Active-la dans Réglages iOS pour utiliser le blocage." : {
+
+    },
+    "Liste selectionnee: \"%@\"." : {
+
+    },
+    "Lumen" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lumen"
+          }
+        }
+      }
+    },
+    "Lumen Pro" : {
+
+    },
+    "Mode standard actif. Tu peux arreter quand tu veux." : {
+
+    },
+    "Mode strict" : {
+
+    },
+    "Mode strict actif" : {
+
+    },
+    "Nouvelle session focus" : {
+
+    },
+    "Ouvre les Reglages iOS, autorise Lumen, puis reviens ici." : {
+
+    },
+    "Patiente encore %@s avant de relancer une sortie." : {
+
+    },
+    "Plages" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schedules"
+          }
+        }
+      }
+    },
+    "Plages illimitées · Mode strict · Group sessions · Stats illimitées" : {
+
+    },
+    "Pour lancer une session, cree d'abord une liste dans l'onglet Automations." : {
+
+    },
+    "Pour quitter, suis les etapes de sortie. Rien n'est coupe sans confirmation finale." : {
+
+    },
+    "Prêt à reprendre ton focus ?" : {
+
+    },
+    "Prochaine étape" : {
+
+    },
+    "Puis 4,99 €/mois · Annulable à tout moment" : {
+
+    },
+    "Quick Session" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quick Session"
+          }
+        }
+      }
+    },
+    "Réglages" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        }
+      }
+    },
+    "Resume final" : {
+
+    },
+    "Selectionne une liste pour continuer." : {
+
+    },
+    "Si le statut n'est pas autorisé, les sessions ne pourront pas bloquer les apps." : {
+
+    },
+    "Si tu veux quitter, il faudra suivre un parcours de sortie avec delai de securite." : {
+
+    },
+    "Temps total de focus" : {
+
+    },
+    "Tendance" : {
+
+    },
+    "Tu es en session focus." : {
+
+    },
+    "Tu vas lancer un delai de securite. A la fin, tu devras confirmer une derniere fois pour arreter la session." : {
+
+    },
+    "Va dans Réglages pour activer Family Controls, puis relance une session." : {
+
+    }
+  },
+  "version" : "1.0"
+}
